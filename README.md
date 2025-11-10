@@ -3,7 +3,7 @@
 This repository deminstrates a project that can be packaged, uploaded and installes to and from PyPi using PIP, uv or similiar and be used in TouchDesigner
 
 ## Naming
-Packages start with __-tdp__ to be easily identifable and searchable on the package index. 
+Packages start with __tdp-__ to be easily identifable and searchable on the package index. 
 
 The TopLevel-Module omits the dash in favor no-seperator at all.
 
