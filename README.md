@@ -84,8 +84,3 @@ else:
 https://github.com/PlusPlusOneGmbH/tdp-QrCodeCOMP
 
 https://github.com/PlusPlusOneGmbH/TauCeti
-
-
-
-
-
