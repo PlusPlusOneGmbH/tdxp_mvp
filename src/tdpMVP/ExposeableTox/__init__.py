@@ -18,15 +18,16 @@ ToxFile = Path( Path(  __file__ ).parent, "ExposeableTox.tox" )
 DefaultGlobalOpShortcut = "A897a62dd86534febb0b8-94070756566d"
 
 
-from typing import TYPE_CHECKING, Union
+from typing import TYPE_CHECKING
 if TYPE_CHECKING:
   # This allows for importing Typing without having to import and instanciate the object an additional time.
+  # Defining the typing as classes allows for te use of opex().asType which is a big improvement.
     from .extExposeableExtension import extExposeableExtension
-    Typing = Union[
-        extExposeableExtension
-    ]
+    class Typing(baseCOMP, extExposeableExtension):
+        pass
 else:
-    Typing = None
+    class Typing:
+        pass
 
 # Make sure to only export required members.
 __all__ = ["ToxFile", "Typing", "DefaultGlobalOpShortcut"]
