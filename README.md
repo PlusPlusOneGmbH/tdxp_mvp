@@ -13,6 +13,24 @@ __TopLevel Module Name:__ tdpMVP
 
 TDP implements a number of required members to be working. They do not follow default python naming and use CamelCase instead to adhere to the default TouchDesigner naming conventions.
 
+## pyproject.toml
+Add "TouchDesignerPackage" to keywords.
+```
+[project]
+name = "projecttemplate-touchdesigner"
+keywords = [ "TouchDesigner", "TouchDesignerPackage"]
+```
+
+To allow for tox-files to be part of the project, make sure that .tox files are included in the settings of your buildsystem. In case of setuptools:
+```
+[build-system]
+requires = [ "setuptools>=61.0",]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-data]
+"*" = [ "*.tox",]
+```
+
 ## Comp Package
 ```python
 from pathlib import Path
@@ -40,7 +58,6 @@ __all__ = ["ToxFile", "Typing", "DefaultGlobalOpShortcut"]
 
 ```
 ## Comp Collection
-In the case of deploying several components in the same package, a package can be a collection.
 
 Make sure to import all sub-componente-modules in the root ```__init__.py```  file and add the following members.
 ```python
@@ -50,6 +67,12 @@ from . import ToxModuleTwo
 
 # Future Proofing
 __minimum_td_version__ = "2023.1200"
+
+
+# Is singleton is an optional argument that should be set to the name of the toxifle that is the only member.
+# If more then one toxfile is part of the module, set either to a falsy-value or omit completly.
+
+#__is_singleton = "ToxModuleOne"
 
 # Futureprrofing for automated search of toxfiles and imports.
 _ToxFiles = {
