@@ -3,10 +3,10 @@ name = "tdp-ExposeableTox"
 version = "0.0.1"
 description = "A minimal TouchDesigner Package."
 readme = "README.md"
-keywords=["TouchDesigner"]
+keywords=["TouchDesigner", "TouchDesignerPackage"]
 authors = []                    # Required for PyPi-Publishing
 license-files = ["LICENSE"]     # Do not forgot to adjust ;)
-requires-python = ">=3.11"
+requires-python = ">=3.11.10"   # Makre sure to match curent python release of td.
 dependencies = []
 
 [tool.uv]
@@ -21,10 +21,10 @@ dev = [
     "monkeybrain>=0.2.3", # Can be omiited if wanted.
 ]
 
-## TouchLaucnh Settings
-[tool.touchdesigner]
-projectfile = "Project.toe"     # Adjust if you rename the base project.
-enforce-version="closest-build" # Options: strict, closest-build, latest-build, latest-version
+[tool.monkeybrain]
+touchdesigner-version = "2025.32820"
+enforce-version = "strict"  # Options: strict, closest-build, latest-build, latest-version
+projectfile = "Project.toe" # Adjust if you rename the base project.
 
 ## Package Requirements
 # Uncomment for Package-Development!
