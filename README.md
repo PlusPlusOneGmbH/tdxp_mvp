@@ -36,7 +36,7 @@ build-backend = "setuptools.build_meta"
 from pathlib import Path
 
 
-# ToxFile, CustomOp 
+# Tox, CustomOp 
 Style = "Tox" 
 
 # The __init__.py file needs to be located next to the toxfile.
