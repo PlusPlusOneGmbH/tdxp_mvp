@@ -7,15 +7,19 @@ Info Header End'''
 
 from pathlib import Path
 
+
+# ToxFile, CustomOp 
+Style = "Tox" 
+
 # The __init__.py file needs to be located next to the toxfile.
-ToxFile = Path( Path(  __file__ ).parent, "ExposeableTox.tox" )
+File = Path( Path(  __file__ ).parent, "ExposeableTox.tox" )
 
 # If several components want to instanciate this ToxFile, but only one is required in the project,
 # this member allows for a clearly defined global op shortcut.
 # Using an UUID is not the worst approach, so there are now conflicts. 
 # But usng something like PACKAGE_COMP name is also totaly apropiate.
 
-DefaultGlobalOpShortcut = "A897a62dd86534febb0b8-94070756566d"
+Default_Global_Op_Shortcut = "A897a62dd86534febb0b8-94070756566d"
 
 
 from typing import TYPE_CHECKING
@@ -30,4 +34,4 @@ else:
         pass
 
 # Make sure to only export required members.
-__all__ = ["ToxFile", "Typing", "DefaultGlobalOpShortcut"]
+__all__ = ["File", "Typing", "Default_Global_Op_Shortcut"]

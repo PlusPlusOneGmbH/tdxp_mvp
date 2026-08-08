@@ -28,19 +28,27 @@ requires = [ "setuptools>=61.0",]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.package-data]
-"*" = [ "*.tox",]
+"*" = [ "*.tox", ]
 ```
 
 ## Comp Package
 ```python
 from pathlib import Path
 
+
+# ToxFile, CustomOp 
+Style = "Tox" 
+
 # The __init__.py file needs to be located next to the toxfile.
-ToxFile = Path( Path(  __file__ ).parent, "TargetTox.tox" )
+File = Path( Path(  __file__ ).parent, "ExposeableTox.tox" )
 
 # If several components want to instanciate this ToxFile, but only one is required in the project,
 # this member allows for a clearly defined global op shortcut.
-DefaultGlobalOpShortcut = "TARGETGLOBAL"
+# Using an UUID is not the worst approach, so there are now conflicts. 
+# But usng something like PACKAGE_COMP name is also totaly apropiate.
+
+Default_Global_Op_Shortcut = "A897a62dd86534febb0b8-94070756566d"
+
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -54,37 +62,44 @@ else:
         pass
 
 # Make sure to only export required members.
-__all__ = ["ToxFile", "Typing", "DefaultGlobalOpShortcut"]
+__all__ = ["File", "Typing", "Default_Global_Op_Shortcut"]
+
 
 ```
 ## Comp Collection
 
 Make sure to import all sub-componente-modules in the root ```__init__.py```  file and add the following members.
 ```python
-# Makre sure subpackages are imported so they can be accesses via the mod. method.
-from . import ToxModuleOne
-from . import ToxModuleTwo
 
-# Future Proofing
-__minimum_td_version__ = "2023.1200"
+# Which version of the tdp spec this one follows.
+TDP_SPEC_VERSION = 2
 
+# Required so we can inline import using module on demand.
+from . import ExposeableTox, SecondExposeableTox
 
-# Is singleton is an optional argument that should be set to the name of the toxifle that is the only member.
-# If more then one toxfile is part of the module, set either to a falsy-value or omit completly.
+# Futureproofing
+Minimum_TD_Version = "2025.32820"
 
-#__is_singleton = "ToxModuleOne"
+# Optional attribute for futureproofing, currently no real usecase. Should be omitted or None when more then one toxfile is present.
+Is_Singleton = None # "ExposeableTox"
 
-# Futureprrofing for automated search of toxfiles and imports.
-_ToxFiles = {
-    "ToxModuleOne" : ToxModuleOne.ToxFile,
-    "ToxModuleTwo" : ToxModuleTwo.ToxFile
+# A tuple containing all modules to be iterable/accessable from a defined space.
+Modules = ( ExposeableTox, SecondExposeableTox )
+
+# In use for TDP-Browser to list all available toxfiles.
+ToxFiles = {
+    "ExposeableTox" : ExposeableTox.File,
+    "SecondExposeableTox" : SecondExposeableTox.File
 }
+
+__all__ = [ "Minimum_TD_Version", "Is_Singleton", "Modules", "ToxFiles"]
 ```
 
 This allows the use of TouchDesigner ```mod``` functionality, otherwise you would  not be able to refference submodules.
 
+
 ## Usage
-```mod.tdpPackageName.ToxModuleOne.ToxFile``` in the externaltox path of any COMP to fetch the path.
+```mod.tdmvp.ExposeableTox.File``` in the externaltox path of any COMP to fetch the path.
 
 ## Notes
 Make sure that your Components are set to __Relative to External COMP File (.tox)__ and the paths to external files are aso set acordingly.
@@ -102,7 +117,7 @@ else:
 	from . import DatNextToThis
 ```
 
-## Examples
+## Examples for tdp-spec version 1
 
 https://github.com/PlusPlusOneGmbH/tdp-QrCodeCOMP
 
