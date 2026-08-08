@@ -12,13 +12,13 @@ dependencies = []
 [tool.uv]
 environments = [
     "sys_platform =='win32'",
-    "sys_platform =='darwin'"
+    #"sys_platform =='darwin'"
 ]
 
 ## Dev Dependencies.
 [dependency-groups]
 dev = [
-    "monkeybrain>=0.2.3", # Can be omiited if wanted.
+    "monkeybrain>=0.4.0", # Can be omiited if wanted.
 ]
 
 [tool.monkeybrain]
@@ -37,4 +37,4 @@ build-backend = "setuptools.build_meta"
 where = ["src"] # Or any folder where the packeg-structure resides on.
 
 [tool.setuptools.package-data]
-"*" = ["*.tox"] # Otherwise binary tox-files will be ignored.
+"*" = ["*.tox", "*.dll"] # Otherwise binary tox-files will be ignored.

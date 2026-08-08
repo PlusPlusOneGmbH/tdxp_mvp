@@ -1,16 +1,17 @@
 '''Info Header Start
 Name : __init__
-Author : Wieland PlusPlusOne@AMB-ZEPH15
+Author : WielandHilkerPlusPlu@AzureAD
 Saveorigin : Project.toe
-Saveversion : 2023.12480
+Saveversion : 2025.32820
 Info Header End'''
 
+# Which version of the tdp spec this one follows.
 TDP_SPEC_VERSION = 2
 
 # Required so we can inline import using module on demand.
 from . import ExposeableTox
 
-# No longer using _ and __ for actual public members. That was kinda stupid.
+ExposeableTox.__name__
 
 # Futureproofing
 Minimum_TD_Version = "2023.1200"
@@ -21,9 +22,4 @@ Is_Singleton = "ExposeableTox"
 # A tuple containing all modules to be iterable/accessable from a defined space.
 Modules = ( ExposeableTox )
 
-# In use for TDP-Browser to list all available toxfiles.
-ToxFiles = {
-    "ExposeableTox" : ExposeableTox.File
-}
-
-__all__ = [ "Minimum_TD_Version", "Is_Singleton", "Modules", "ToxFiles"]
+__all__ = [ "Minimum_TD_Version", "Is_Singleton", "Modules"]
