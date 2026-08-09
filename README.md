@@ -86,13 +86,7 @@ Is_Singleton = None # "ExposeableTox"
 # A tuple containing all modules to be iterable/accessable from a defined space.
 Modules = ( ExposeableTox, SecondExposeableTox )
 
-# In use for TDP-Browser to list all available toxfiles.
-Files = {
-    "ExposeableTox" : ExposeableTox.File,
-    "SecondExposeableTox" : SecondExposeableTox.File
-}
-
-__all__ = [ "Minimum_TD_Version", "Is_Singleton", "Modules", "Files"]
+__all__ = [ "Minimum_TD_Version", "Is_Singleton", "Modules" ]
 ```
 
 This allows the use of TouchDesigner ```mod``` functionality, otherwise you would  not be able to refference submodules.
