@@ -87,12 +87,12 @@ Is_Singleton = None # "ExposeableTox"
 Modules = ( ExposeableTox, SecondExposeableTox )
 
 # In use for TDP-Browser to list all available toxfiles.
-ToxFiles = {
+Files = {
     "ExposeableTox" : ExposeableTox.File,
     "SecondExposeableTox" : SecondExposeableTox.File
 }
 
-__all__ = [ "Minimum_TD_Version", "Is_Singleton", "Modules", "ToxFiles"]
+__all__ = [ "Minimum_TD_Version", "Is_Singleton", "Modules", "Files"]
 ```
 
 This allows the use of TouchDesigner ```mod``` functionality, otherwise you would  not be able to refference submodules.
