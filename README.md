@@ -1,9 +1,9 @@
 # tdp MVP
 ### TDP stands for TouchDesignerPackage
-This repository deminstrates a project that can be packaged, uploaded and installes to and from PyPi using PIP, uv or similiar and be used in TouchDesigner
+This repository demonstrates a project that can be packaged, uploaded and installed to and from PyPi using PIP, uv or similar and be used in TouchDesigner.
 
 ## Naming
-Packages start with __-tdp__ to be easily identifable and searchable on the package index. 
+Packages start with __tdp-__ to be easily identifiable and searchable on the package index.
 
 The TopLevel-Module omits the dash in favor no-seperator at all.
 
@@ -93,7 +93,16 @@ This allows the use of TouchDesigner ```mod``` functionality, otherwise you woul
 
 
 ## Usage
-```mod.tdmvp.ExposeableTox.File``` in the externaltox path of any COMP to fetch the path.
+To install a TDP you simply use your package manager of choice (PIP, uv, poetry, conda). The concept is fully agnostic as it relies on defined python standarts.
+```
+uv add tdp-MVP
+uv add git+https://github.com/PlusPlusOneGmbH/tdp-MVP
+pip install git+https://github.com/PlusPlusOneGmbH/tdp-MVP
+etc...
+
+```
+
+In TouchDesigner itself you can either rely on the [TDP Browser](https://github.com/PlusPlusOneGmbH/tdp-tdpbrowser) or set the path to the external file in the externaltox path of any COMP to fetch the path by hand: ```mod.tdmvp.ExposeableTox.File``` 
 
 ## Notes
 Make sure that your Components are set to __Relative to External COMP File (.tox)__ and the paths to external files are aso set acordingly.
