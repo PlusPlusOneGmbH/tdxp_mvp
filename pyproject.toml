@@ -1,6 +1,6 @@
 [project]
 name = "tdp-ExposeableTox"
-version = "0.0.1"
+version = "2.0.0"
 description = "A minimal TouchDesigner Package."
 readme = "README.md"
 keywords=["TouchDesigner", "TouchDesignerPackage"]
