@@ -8,11 +8,11 @@ Packages start with __tdxp___ to be easily identifiable and searchable on the pa
 TDP implements a number of required members to be working. They do not follow default python naming and use CamelCase instead to adhere to the default TouchDesigner naming conventions.
 
 ## pyproject.toml
-Add "TouchDesignerExtensionsPackage" to keywords.
+Add "TouchDesignerExtensionPackage" to keywords.
 ```
 [project]
-name = "projecttemplate-touchdesigner"
-keywords = [ "TouchDesigner", "TouchDesignerExtensionsPackage"]
+name = "tdxp_projectname"
+keywords = [ "TouchDesigner", "TouchDesignerExtensionPackage"]
 ```
 
 To allow for tox-files to be part of the project, make sure that .tox files are included in the settings of your buildsystem. In case of setuptools:

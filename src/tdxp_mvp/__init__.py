@@ -5,7 +5,7 @@ Saveorigin : Project.toe
 Saveversion : 2025.33230
 Info Header End'''
 
-# Which version of the tdp spec this one follows.
+# Which version of the tdxp spec this one follows.
 TDXP_SPEC_VERSION = 2
 
 # Required so we can inline import using module on demand.
@@ -17,6 +17,6 @@ Minimum_TD_Version = "2023.1200"
 Is_Singleton = "ExposeableTox"
 
 # A tuple containing all modules to be iterable/accessable from a defined space.
-Modules = ( ExposeableTox, )
+Modules = ( ExposeableTox, ) # Make sure this is a iterable!
 
 __all__ = [ "Minimum_TD_Version", "Is_Singleton", "Modules" ]

@@ -3,7 +3,7 @@ name = "tdxp_mvp"
 version = "2.0.0"
 description = "A minimal TouchDesigner Package."
 readme = "README.md"
-keywords=["TouchDesigner", "TouchDesignerExtensionsPackage"]
+keywords=["TouchDesigner", "TouchDesignerExtensionPackage"]
 authors = []                    # Required for PyPi-Publishing
 license-files = ["LICENSE"]     # Do not forgot to adjust ;)
 requires-python = ">=3.11"   # Makre sure to match curent python release of td.
