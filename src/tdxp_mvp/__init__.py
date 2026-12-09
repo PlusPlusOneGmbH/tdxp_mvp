@@ -2,11 +2,11 @@
 Name : __init__
 Author : WielandHilkerPlusPlu@AzureAD
 Saveorigin : Project.toe
-Saveversion : 2025.32820
+Saveversion : 2025.33230
 Info Header End'''
 
 # Which version of the tdp spec this one follows.
-TDP_SPEC_VERSION = 2
+TDXP_SPEC_VERSION = 2
 
 # Required so we can inline import using module on demand.
 from . import ExposeableTox

@@ -1,24 +1,18 @@
-# tdp MVP
-### TDP stands for TouchDesignerPackage
+# tdxp_mvp
+### TDXP stands for TouchDesignerExtensionPackage
 This repository demonstrates a project that can be packaged, uploaded and installed to and from PyPi using PIP, uv or similar and be used in TouchDesigner.
 
 ## Naming
-Packages start with __tdp-__ to be easily identifiable and searchable on the package index.
-
-The TopLevel-Module omits the dash in favor no-seperator at all.
-
-__Package-Name:__ tdp-MVP
-
-__TopLevel Module Name:__ tdpMVP
+Packages start with __tdxp___ to be easily identifiable and searchable on the package index.
 
 TDP implements a number of required members to be working. They do not follow default python naming and use CamelCase instead to adhere to the default TouchDesigner naming conventions.
 
 ## pyproject.toml
-Add "TouchDesignerPackage" to keywords.
+Add "TouchDesignerExtensionsPackage" to keywords.
 ```
 [project]
 name = "projecttemplate-touchdesigner"
-keywords = [ "TouchDesigner", "TouchDesignerPackage"]
+keywords = [ "TouchDesigner", "TouchDesignerExtensionsPackage"]
 ```
 
 To allow for tox-files to be part of the project, make sure that .tox files are included in the settings of your buildsystem. In case of setuptools:
@@ -72,7 +66,7 @@ Make sure to import all sub-componente-modules in the root ```__init__.py```  fi
 ```python
 
 # Which version of the tdp spec this one follows.
-TDP_SPEC_VERSION = 2
+TDXP_SPEC_VERSION = 2
 
 # Required so we can inline import using module on demand.
 from . import ExposeableTox, SecondExposeableTox
@@ -95,9 +89,9 @@ This allows the use of TouchDesigner ```mod``` functionality, otherwise you woul
 ## Usage
 To install a TDP you simply use your package manager of choice (PIP, uv, poetry, conda). The concept is fully agnostic as it relies on defined python standarts.
 ```
-uv add tdp-MVP
-uv add git+https://github.com/PlusPlusOneGmbH/tdp-MVP
-pip install git+https://github.com/PlusPlusOneGmbH/tdp-MVP
+uv add tdxp_mvp
+uv add git+https://github.com/PlusPlusOneGmbH/tdxp_mvp
+pip install git+https://github.com/PlusPlusOneGmbH/tdxp_mvp
 etc...
 
 ```
