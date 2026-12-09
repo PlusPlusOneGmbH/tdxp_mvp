@@ -17,6 +17,6 @@ Minimum_TD_Version = "2023.1200"
 Is_Singleton = "ExposeableTox"
 
 # A tuple containing all modules to be iterable/accessable from a defined space.
-Modules = ( ExposeableTox )
+Modules = ( ExposeableTox, )
 
 __all__ = [ "Minimum_TD_Version", "Is_Singleton", "Modules" ]
